@@ -1,0 +1,103 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap");
+@import "tailwindcss";
+
+@theme {
+  /* Primary Colors */
+  --color-primary: #0A4F41;
+  --color-primary-rgb: 10, 79, 65;
+
+  --color-accent: #FF8A00;
+  --color-accent-rgb: 255, 138, 0;
+
+  /* Secondary Colors */
+  --color-secondary: #1C6B5A;
+  --color-secondary-rgb: 28, 107, 90;
+
+  --color-dark: #062F27;
+  --color-dark-rgb: 6, 47, 39;
+
+  --color-light: #F8F6F2;
+  --color-light-rgb: 248, 246, 242;
+
+  /* New Font Configuration - Outfit */
+  --font-family-sans: "Outfit", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Transitions & Radii */
+  --radius-xl: 1rem;
+  --animate-subtle-hover: hover 0.3s ease-in-out;
+}
+
+/* Base Styles */
+@layer base {
+  html {
+    font-family: var(--font-family-sans);
+    color: var(--color-dark);
+    background-color: var(--color-light);
+    font-weight: 300; /* Light weight as base for a luxury look */
+    font-style: normal !important;
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Global Design System Animations */
+@layer utilities {
+  @keyframes line-sweep {
+    0% { transform: translateX(-150%); opacity: 0; }
+    5% { opacity: 1; }
+    30% { transform: translateX(150%); opacity: 1; }
+    35% { opacity: 0; }
+    65% { opacity: 0; transform: translateX(150%); }
+    70% { opacity: 1; }
+    95% { transform: translateX(-150%); opacity: 1; }
+    100% { transform: translateX(-150%); opacity: 0; }
+  }
+
+  @keyframes title-reveal {
+    0%, 5% { transform: translateY(110%); opacity: 0; }
+    30%, 70% { transform: translateY(0); opacity: 1; }
+    95%, 100% { transform: translateY(110%); opacity: 0; }
+  }
+
+  @keyframes burst {
+    0%, 5% { transform: scale(0) rotate(0deg); opacity: 0; }
+    15% { transform: scale(1.5) rotate(180deg); opacity: 1; }
+    25% { transform: scale(0) rotate(360deg); opacity: 0; }
+    100% { transform: scale(0); opacity: 0; }
+  }
+
+  .animate-line-sweep {
+    animation: line-sweep 6s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+  }
+
+  .animate-title-reveal {
+    animation: title-reveal 6s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+  }
+
+  .animate-burst {
+    animation: burst 6s ease-out infinite;
+  }
+
+  /* Staggered animation delays */
+  .delay-100 { animation-delay: 0.1s; }
+  .delay-200 { animation-delay: 0.2s; }
+  .delay-300 { animation-delay: 0.3s; }
+  .delay-400 { animation-delay: 0.4s; }
+  .delay-500 { animation-delay: 0.5s; }
+  .delay-700 { animation-delay: 0.7s; }
+
+  /* Hide scrollbar utility */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* External Font Import - Outfit */
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap");
